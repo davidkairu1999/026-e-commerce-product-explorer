@@ -1,44 +1,70 @@
 # Project 026 — E-Commerce Product Explorer
 
-**Date:** 2026-12-02  
-**Local status:** PASS  
-**Publication/integration:** Pending coordinating release verification  
-**Learning status:** Pending; not Completed
+**PASS — Implemented. Personal learning remains pending; this is not Completed.**
 
-## Implemented
+Verification date: 2026-12-02.
 
-Built **Common**, a fictional product explorer with twelve original local SVG product illustrations, search, category/price/availability filters, stable sorting, six-item pagination, accessible detail dialogs, empty/reset states, and a persistent simulated cart. Cart controls support quantity changes, stock limits, confirmed removal, exact totals, versioned storage validation, explicit corruption recovery, and visible failed-write handling. No checkout, payment, real purchase, external product API, or private data is present.
+## Published application evidence
 
-## Architecture and decisions
+- Public repository: [026-e-commerce-product-explorer](https://github.com/davidkairu1999/026-e-commerce-product-explorer).
+- Verified application commit: [`8f7e34c43b02853dccf2850a10cd3d0845589031`](https://github.com/davidkairu1999/026-e-commerce-product-explorer/commit/8f7e34c43b02853dccf2850a10cd3d0845589031).
+- Matching successful validation/deployment: [GitHub Actions run 46924212722](https://github.com/davidkairu1999/026-e-commerce-product-explorer/actions/runs/46924212722).
+- Verified live HTTPS demonstration: [E-Commerce Product Explorer](https://davidkairu1999.github.io/026-e-commerce-product-explorer/).
+- The full 8-test browser suite passed against this live site on 2026-12-02, including project-specific functionality and responsive accessibility.
 
-React plus strict TypeScript separates catalog selection from cart transitions and storage. Decimal filters parse into integer cents; totals use integer arithmetic. Immutable transitions preserve stable IDs and reject invalid quantities. Native controls, modal keyboard wrapping, local asset paths, and responsive CSS provide the interaction layer. The project-specific localStorage key prevents same-origin collisions with other Pages demos.
+The application commit above identifies the tested implementation. Later documentation-only checkpoints do not change that implementation. The consolidated batch release ledger records each final published HEAD and its matching workflow, plus the separate portfolio and master-index release SHAs.
 
-## Verified evidence
+## Implemented scope
 
-- All required local commands passed: locked install, ESLint, strict typecheck, unit tests, build, E2E, and audit.
-- **37 unit/component tests**, **8 production Chromium tests**.
-- Unit coverage: statements **71.52%**, branches **78.16%**, functions **62.71%**, lines **72.46%**. Real-browser dialog/cart checks are additional evidence, not included in those percentages.
-- **Zero axe violations** in tested responsive/default/detail states; no blanket WCAG-conformance claim.
-- **Zero dependency vulnerabilities**, 207 audited packages.
-- Production JS **238.82 kB raw / 74.84 kB gzip**; CSS **17.18 kB raw / 4.66 kB gzip**.
-- Actual visually inspected [desktop](screenshots/explorer-1440.png), [tablet](screenshots/explorer-768.png), and [mobile](screenshots/explorer-375.png) screenshots.
+A fictional twelve-product explorer with local illustrations, combined catalog filters, pagination, detail dialogs, and a stock-limited simulated cart with exact totals. Personal learning remains pending.
 
-## Publication fields
+Technologies: React 19, Strict TypeScript, Vite, CSS, Vitest, React Testing Library, Playwright, axe-core, ESLint, GitHub Actions, SVG, localStorage.
 
-Authorized intended repository: `davidkairu1999/026-e-commerce-product-explorer`. The coordinator must record the exact final SHA, successful matching workflow, actual public visibility, verified live demo, portfolio release, and index synchronization from release evidence. No guessed commit or live URL is represented as verified here.
+## Architecture
+
+Pure catalog selection is separate from cart transitions and storage validation. Decimal price filters parse into integer cents; cart totals use catalog prices and integer arithmetic. React handles responsive filters, native dialogs, and accessible cart controls.
+
+## Engineering challenges
+
+- Combining search, category, price, availability, sorting, and page resets deterministically.
+- Enforcing integer quantities and stock limits while preserving exact totals and stable product IDs.
+- Protecting malformed saved carts and maintaining modal focus, Escape dismissal, and restoration.
+
+## Technical decisions
+
+- Bundle twelve fictional products and authored SVG images with no external catalog or payment service.
+- Trust prices from the local catalog rather than persisted cart data.
+- Require explicit confirmation before replacing unreadable cart storage; leave favorites unimplemented for independent practice.
+
+## Verification evidence
+
+- 37 unit/component tests and 8 production Chromium tests passed.
+- V8 coverage: 71.52% statements, 78.16% branches, 62.71% functions, and 72.46% lines; browser dialog/cart checks are additional evidence outside unit coverage.
+- Zero axe violations in tested default/responsive/detail states; 375/768/1440px layouts, exact totals, stock limits, keyboard focus, and reload persistence verified.
+- Clean install, lint, strict typecheck, production build, and audit passed with zero reported dependency vulnerabilities.
+
+All required local commands ran: `npm ci`, `npm run lint`, `npm run typecheck`, `npm test`, `npm run build`, `npm run test:e2e`, `npm audit`. Coverage is measured unit/component coverage within each documented source scope; browser-only behavior is additional evidence. Automated accessibility checks do not establish full WCAG compliance.
+
+Actual functioning-application screenshots: [375px](screenshots/explorer-375.png) · [768px](screenshots/explorer-768.png) · [1440px](screenshots/explorer-1440.png).
 
 ## Documentation
 
-[README](../README.md), [architecture](architecture.md), [verification](verification.md), [demo](demo.md), [learning guide](learning-guide.md).
+[Setup](../README.md), [architecture](architecture.md), [verification and production asset sizes](verification.md), [demo](demo.md), [learning guide](learning-guide.md), [release checkpoint](release.md).
 
-## Evidence-based résumé draft
+## Limitations
 
-“Built a responsive React and TypeScript product explorer with exact integer-cent cart totals, stock-aware immutable transitions, validated browser persistence, original local SVG assets, and 37 unit/component plus 8 production-browser tests.”
+Products, prices and images are fictional. Cart storage is local and unencrypted. No purchases, checkout, payments, affiliate links or external catalog are implemented.
 
-This is an implementation evidence draft, not a claim of personal mastery or commercial impact.
+## Reserved independent challenge
 
-## Limitations and reserved challenge
+Add a persistent favorites collection with a favorites filter and accessible controls. **Unimplemented and reserved for the learner.**
 
-Fixed synthetic catalog/stock, one currency, no taxes/shipping/checkout, no server or cross-tab cart synchronization, no encrypted storage. Browser verification covers Chromium only.
+- Pending personal review: composable catalog filters, stable sorting, pagination, and exact currency arithmetic.
+- Pending personal walkthrough: stock-aware cart transitions, versioned persistence, and modal focus behavior.
+- Pending independent practice: persistent favorites with a favorites filter and accessible controls.
 
-**Reserved independent challenge (unimplemented):** persistent favorites with a favorites filter and accessible controls. Documentation review, personal walkthrough, and independent change remain pending.
+Documentation review: **pending**. Personal code walkthrough: **pending**. Independently implemented change: **pending**. No personal mastery or real commercial impact is claimed.
+
+## Evidence-based draft résumé bullet
+
+Built e-commerce product explorer using React and strict TypeScript; pure catalog selection is separate from cart transitions and storage validation. Decimal price filters parse into integer cents; cart totals use catalog prices and integer arithmetic. React handles responsive filters, native dialogs, and accessible cart controls. Verified with 37 unit/component tests, 8 production-browser tests, responsive accessibility scans and a successful GitHub Pages deployment. This draft describes engineering evidence, not completed personal study.

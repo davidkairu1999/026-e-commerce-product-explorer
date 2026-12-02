@@ -41,3 +41,7 @@ Three low-contrast secondary label colors were darkened after axe failures. Nati
 ## Release evidence boundary
 
 Exact published SHA, public visibility, successful matching Actions run, actual live URL, portfolio deployment, and master-index integration are recorded by the coordinating release step. This document establishes local implementation evidence only. Personal documentation review, walkthrough, and independent change remain pending.
+
+## Verified release checkpoint
+
+The public repository, tested application SHA, successful workflow and verified live demonstration are recorded in [the release checkpoint](release.md). Application status is **Implemented**; personal learning remains pending.

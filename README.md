@@ -46,3 +46,7 @@ Cart storage is isolated under **`project100:026:cart:v1`**. Filters are intenti
 [Architecture](docs/architecture.md) · [Learning guide](docs/learning-guide.md) · [Verification](docs/verification.md) · [Demo](docs/demo.md) · [Project report](docs/project-report.md)
 
 **Reserved learner challenge, unimplemented:** persistent favorites, a favorites filter, and accessible controls. Documentation review, personal walkthrough, and independent change remain pending. This is not marked Completed.
+
+## Verified release checkpoint
+
+The public repository, tested application SHA, successful workflow and verified live demonstration are recorded in [the release checkpoint](docs/release.md). Application status is **Implemented**; personal learning remains pending.

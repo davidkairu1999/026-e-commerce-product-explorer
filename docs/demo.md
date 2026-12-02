@@ -16,3 +16,7 @@ All products, material descriptions, stock counts, and prices are fictional. The
 Actual production-preview screenshots: [mobile](screenshots/explorer-375.png), [tablet](screenshots/explorer-768.png), [desktop](screenshots/explorer-1440.png).
 
 The coordinating release step records the actual published SHA, matching successful CI, public visibility, and verified live URL. A predicted GitHub Pages URL is not a verification result.
+
+## Verified release checkpoint
+
+The public repository, tested application SHA, successful workflow and verified live demonstration are recorded in [the release checkpoint](release.md). Application status is **Implemented**; personal learning remains pending.
